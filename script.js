@@ -67,7 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modal.style.display = "flex";
     });
-});
     });
 
     if (closeBtn) {
