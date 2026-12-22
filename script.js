@@ -56,7 +56,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modalTitle.textContent = title;
         modalDesc.textContent = desc;
+const metaEl = document.getElementById("modal-meta");
+        const tagsEl = document.getElementById("modal-tags");
 
+        if (metaEl) {
+            const parts = [
+                trigger.dataset.role ? `Role: ${trigger.dataset.role}` : "",
+                trigger.dataset.stack ? `Tools: ${trigger.dataset.stack}` : "",
+                trigger.dataset.outcome ? `Impact: ${trigger.dataset.outcome}` : ""
+            ].filter(Boolean);
+
+            metaEl.textContent = parts.join(" • ");
+            metaEl.style.display = parts.length ? "block" : "none";
+        }
+
+        if (tagsEl && card) {
+            const cardTags = [...card.querySelectorAll(".project-tags span")].map(el => el.textContent);
+            tagsEl.innerHTML = cardTags.map(tag => `<span>${tag}</span>`).join("");
+        }
         if (link && link !== "#") {
             modalLink.href = link;
             modalLink.target = "_blank";
