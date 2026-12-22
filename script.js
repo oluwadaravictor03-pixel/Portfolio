@@ -45,27 +45,29 @@ document.addEventListener("DOMContentLoaded", () => {
     // Explicitly target your project links
     const projectTriggers = document.querySelectorAll(".project-link");
 
-   projectTriggers.forEach(trigger => {
-        trigger.addEventListener("click", (e) => {
-            e.preventDefault();
+  projectTriggers.forEach(trigger => {
+    trigger.addEventListener("click", (e) => {
+        const link = trigger.getAttribute("href");
 
-            const card = trigger.closest(".project-card");
-            const title = card ? card.querySelector("h3").textContent : "Project Details";
-            const desc = card ? card.querySelector("p").textContent : "Explore the full details behind this project.";
-            const link = trigger.getAttribute("href");
+        // Let real URLs navigate normally (new tab if target="_blank")
+        if (link && link !== "#") {
+            return;
+        }
 
-            modalTitle.textContent = title;
-            modalDesc.textContent = desc;
-            modalLink.href = link;
+        // Only intercept placeholder "#" links to show the modal preview
+        e.preventDefault();
 
-            if (!link || link === "#") {
-                modalLink.style.display = "none";
-            } else {
-                modalLink.style.display = "inline-block";
-            }
+        const card = trigger.closest(".project-card");
+        const title = card ? card.querySelector("h3").textContent : "Project Details";
+        const desc = card ? card.querySelector("p").textContent : "Explore the full details behind this project.";
 
-            modal.style.display = "flex";
-        });
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalLink.style.display = "none";
+
+        modal.style.display = "flex";
+    });
+});
     });
 
     if (closeBtn) {
