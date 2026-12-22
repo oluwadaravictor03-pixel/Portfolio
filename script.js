@@ -47,28 +47,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   projectTriggers.forEach(trigger => {
     trigger.addEventListener("click", (e) => {
-        const link = trigger.getAttribute("href");
-
-        // Let real URLs navigate normally (new tab if target="_blank")
-        if (link && link !== "#") {
-            return;
-        }
-
-        // Only intercept placeholder "#" links to show the modal preview
         e.preventDefault();
 
         const card = trigger.closest(".project-card");
         const title = card ? card.querySelector("h3").textContent : "Project Details";
         const desc = card ? card.querySelector("p").textContent : "Explore the full details behind this project.";
+        const link = trigger.getAttribute("href");
 
         modalTitle.textContent = title;
         modalDesc.textContent = desc;
-        modalLink.style.display = "none";
+
+        if (link && link !== "#") {
+            modalLink.href = link;
+            modalLink.target = "_blank";
+            modalLink.rel = "noopener noreferrer";
+            modalLink.style.display = "inline-block";
+        } else {
+            modalLink.removeAttribute("href");
+            modalLink.style.display = "none";
+        }
 
         modal.style.display = "flex";
     });
-    });
-
+});
     if (closeBtn) {
         closeBtn.addEventListener("click", () => {
             modal.style.display = "none";
